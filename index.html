@@ -1,348 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZEST — Sparkling Drinks | POP. FIZZ. FEEL ALIVE.</title>
-  <meta name="description" content="ZEST — Sparkling Drinks. A new wave of sparkling refreshment. Four bold flavours, one unmistakable fizz.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310131F'/%3E%3Ccircle cx='46' cy='18' r='8' fill='%23B9F36B'/%3E%3Ctext x='12' y='44' font-family='Arial,sans-serif' font-size='28' font-weight='900' fill='%23F7F4EF'%3EZ%3C/text%3E%3C/svg%3E">
-
-  <!-- Typography: Space Grotesk, Inter, Instrument Serif -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ZEST — Sparkling Drinks</title>
+  <meta name="description" content="A scroll-driven 3D landing page for ZEST, a sparkling drink can. One can travels through the page, changes flavour, gets a cold close-up, pops open and joins a four-can line-up.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311131f'/%3E%3Ccircle cx='46' cy='18' r='8' fill='%23b9f36c'/%3E%3Ctext x='12' y='44' font-family='Arial,sans-serif' font-size='28' font-weight='900' fill='%23f6f3ee'%3EZ%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <!-- 01 — Navigation -->
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="#hero" class="brand-mark" aria-label="ZEST Sparkling Drinks Home">
-        <span>ZEST</span>
-        <span class="brand-mark__dot" aria-hidden="true"></span>
-      </a>
-
-      <nav class="primary-nav" aria-label="Primary Navigation">
-        <a href="#statement">THE DRINK</a>
-        <a href="#flavours">FLAVOURS</a>
-        <a href="#the-fizz">OUR WORLD</a>
-      </nav>
-
-      <div class="header-actions">
-        <a href="#collection" class="btn btn--lime btn--sm header-cta">EXPLORE ZEST</a>
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-expanded="false"
-          aria-controls="mobile-drawer"
-          aria-label="Open navigation menu"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
-      </div>
+  <div id="bg">
+    <div id="glow"></div>
+    <div id="hero-splash" aria-hidden="true">
+      <img src="assets/media/ref-splash-7480371.jpg" alt="" class="hero-splash-crown" fetchpriority="high">
+      <img src="assets/media/ref-splash-9667801.jpg" alt="" class="hero-splash-base" fetchpriority="high">
     </div>
+  </div>
+  <div id="ghost" aria-hidden="true">ZEST</div>
+  <canvas id="gl" aria-label="3D ZEST can that moves as you scroll"></canvas>
+
+  <header>
+    <a class="brand" href="#top">ZEST</a>
+    <nav aria-label="Primary Navigation">
+      <a href="#drink">The drink</a>
+      <a href="#flavours">Flavours</a>
+      <a href="#lineup">Line-up</a>
+    </nav>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <nav class="mobile-drawer__links" aria-label="Mobile Navigation">
-      <a href="#statement">THE DRINK</a>
-      <a href="#flavours">FLAVOURS</a>
-      <a href="#the-fizz">OUR WORLD</a>
-      <a href="#collection">THE COLLECTION</a>
-    </nav>
-    <a href="#collection" class="btn btn--lime">EXPLORE ZEST</a>
-  </div>
-
-  <main id="main-content">
-    <!-- 02 — Hero: FEEL THE FIZZ. -->
-    <section class="hero" id="hero" aria-labelledby="hero-heading">
-      <div class="hero__backdrop-word" aria-hidden="true">ZEST</div>
-
-      <div class="container hero__grid">
-        <div class="hero__content">
-          <div class="eyebrow">
-            <span class="eyebrow__dot" aria-hidden="true"></span>
-            <span>POP. FIZZ. FEEL ALIVE.</span>
-          </div>
-
-          <h1 class="hero__title" id="hero-heading">
-            FEEL THE <span class="hero__title-accent">FIZZ.</span>
-          </h1>
-
-          <p class="hero__copy">
-            A new wave of sparkling refreshment. Brushed metallic aluminium, vivid abstract flavour art and high-energy effervescence.
-          </p>
-
-          <div class="hero__actions">
-            <a href="#flavours" class="btn btn--lime">EXPLORE THE FLAVOURS</a>
-            <a href="#the-fizz" class="btn btn--ghost-dark">THE FIZZ SEQUENCE</a>
-          </div>
-
-          <div class="hero__meta">
-            <span>330ML SLIM ALUMINIUM</span>
-            <span>04 BOLD FLAVOURS</span>
-            <span>3D FUTURE FIZZ</span>
-          </div>
-        </div>
-
-        <div class="hero__stage" data-three-view="hero">
-          <img
-            src="assets/media/ref-splash-7480371.jpg"
-            alt=""
-            class="hero__splash-img"
-            id="hero-splash-img"
-            fetchpriority="high"
-            aria-hidden="true"
-          >
-          <img
-            src="assets/media/ref-splash-9667801.jpg"
-            alt=""
-            class="hero__base-splash-img"
-            id="hero-base-splash-img"
-            fetchpriority="high"
-            aria-hidden="true"
-          >
-          <div
-            class="hero__can-hotspot"
-            id="hero-can-hotspot"
-            role="button"
-            tabindex="0"
-            aria-label="Interactive 3D ZEST Sunburst can"
-          ></div>
-          <div class="hero__can-wrap fallback-svg" id="hero-can-mount"></div>
+  <main>
+    <section id="top" data-s="0">
+      <div class="col">
+        <h1>Feel the<br><span style="color:var(--lime)">fizz.</span></h1>
+        <p class="lead">A new wave of sparkling refreshment. Brushed metallic aluminium, vivid abstract flavour art and high-energy effervescence.</p>
+        <div class="btns">
+          <a class="btn fill" href="#flavours">Explore the flavours</a>
+          <a class="btn" href="#pop">Open a can</a>
         </div>
       </div>
     </section>
 
-    <!-- 03 — Brand Statement (Cloud Editorial Pause) -->
-    <section class="statement" id="statement" aria-labelledby="statement-heading">
-      <div class="container statement__grid">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow__dot" aria-hidden="true"></span>
-            <span>01 / THE DRINK</span>
-          </div>
+    <section id="drink" data-s="1">
+      <div class="col">
+        <h2>Not just another sparkling drink.</h2>
+        <p class="lead">Four bold flavours, one unmistakable fizz. Satin aluminium, sculptural liquid shapes and crisp carbonation.</p>
+        <q>A different kind of energy: brighter, sharper, alive.</q>
+      </div>
+    </section>
 
-          <h2 class="statement__title" id="statement-heading">
-            NOT JUST ANOTHER SPARKLING DRINK.
-          </h2>
-
-          <p class="statement__copy">
-            Meet a brighter side of sparkling. Four bold flavours, one unmistakable fizz. Designed as a tactile collision of satin aluminium, sculptural liquid geometry and crisp carbonation.
-          </p>
-
-          <p class="statement__editorial-quote font-editorial">
-            “A different kind of energy — <span style="text-decoration: underline; text-decoration-color: var(--color-electric-lime); text-underline-offset: 6px;">brighter, sharper, alive.</span>”
-          </p>
+    <section id="flavours" data-s="2">
+      <div class="pin">
+        <div class="fl-left" aria-live="polite">
+          <h2 id="fname">Sunburst</h2>
+          <p class="lead" id="fmix">Orange and tangerine</p>
         </div>
-
-        <div class="statement__media">
-          <img
-            src="assets/media/ref-splash-4736425.jpg"
-            alt="High-speed sparkling water pouring in dramatic studio lighting"
-            class="statement__photo"
-            id="statement-photo"
-            loading="lazy"
-          >
-          <div class="statement__can-target" id="statement-can-target" aria-hidden="true"></div>
+        <div class="fl-right">
+          <p id="fdesc">Flowing solar ribbons, luminous citrus and warm kinetic energy.</p>
+          <div id="tabs"></div>
         </div>
       </div>
     </section>
 
-    <!-- 04 — Flavour Universe: Four Expressions -->
-    <section class="flavours" id="flavours" aria-labelledby="flavours-heading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow">
-              <span class="eyebrow__dot" aria-hidden="true"></span>
-              <span>02 / FLAVOUR UNIVERSE</span>
-            </div>
-            <h2 class="section-title" id="flavours-heading">FOUR EXPRESSIONS.</h2>
-          </div>
-          <p class="section-subtitle">
-            Each 330ml brushed-aluminium can carries its own abstract sculptural artwork and dominant flavour frequency.
-          </p>
-        </div>
-
-        <div class="flavours__grid" id="flavours-grid"></div>
+    <section id="cold" data-s="3">
+      <div class="col">
+        <h2>Cold enough to sweat.</h2>
+        <p class="lead">330ml of slim aluminium that chills fast and stays crisp to the last sip.</p>
       </div>
     </section>
 
-    <!-- 05 — The Fizz: Signature 3D Sequence Storyboard -->
-    <section class="the-fizz" id="the-fizz" aria-labelledby="fizz-heading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow">
-              <span class="eyebrow__dot" aria-hidden="true"></span>
-              <span>03 / OUR WORLD · STORYBOARD</span>
-            </div>
-            <h2 class="section-title" id="fizz-heading">THE FIZZ.</h2>
-          </div>
-          <p class="section-subtitle">
-            Phase 1 visual storyboard for the signature Phase 2 3D sequence: from studio entrance to stylized pull-tab release and liquid ribbon burst.
-          </p>
-        </div>
-
-        <div class="fizz-stage">
-          <div class="fizz-stage__visual" data-three-view="fizz">
-            <img
-              src="assets/media/fizz-water-burst.webp"
-              alt=""
-              class="fizz-stage__splash-img"
-              id="fizz-splash-img"
-              loading="lazy"
-              aria-hidden="true"
-            >
-            <span class="fizz-stage__badge" id="fizz-stage-num">STEP 01 — SCROLL SEQUENCE</span>
-            <div class="fizz-stage__can fallback-svg" id="fizz-stage-can"></div>
-          </div>
-          <div class="fizz-stage__details">
-            <div class="eyebrow">
-              <span class="eyebrow__dot" aria-hidden="true"></span>
-              <span>SEQUENCE PREVIEW</span>
-            </div>
-            <h3 id="fizz-stage-title">Can Enters</h3>
-            <p id="fizz-stage-desc">
-              The 330ml brushed-aluminium can glides into Midnight studio lighting and settles on axis.
-            </p>
-          </div>
-        </div>
-
-        <div class="fizz-steps" id="fizz-steps" role="group" aria-label="The Fizz 6-step storyboard"></div>
-      </div>
-    </section>
-
-    <!-- 06 — Ingredients & Flavour -->
-    <section class="ingredients" id="ingredients" aria-labelledby="ingredients-heading-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow">
-              <span class="eyebrow__dot" aria-hidden="true"></span>
-              <span>04 / SENSORY PROFILE</span>
-            </div>
-            <h2 class="section-title" id="ingredients-heading-section">COLOUR &amp; CHARACTER.</h2>
-          </div>
-          <p class="section-subtitle" style="color: var(--text-on-light-muted);">
-            Select a flavour to preview its dominant colour atmosphere, abstract geometry and tasting character.
-          </p>
-        </div>
-
-        <div class="ingredients__tabs" id="ingredients-tabs" role="tablist" aria-label="Select ZEST flavour"></div>
-
-        <div class="ingredients__panel" id="ingredients-panel">
-          <div class="ingredients__visual" data-three-view="ingredients">
-            <img
-              src="assets/media/flavour-sunburst.webp"
-              alt="Fresh citrus fruit photography"
-              class="ingredients__photo"
-              id="ingredients-photo"
-              loading="lazy"
-            >
-            <div class="ingredients__orb" id="ingredients-orb" aria-hidden="true"></div>
-            <div class="ingredients__can fallback-svg" id="ingredients-can"></div>
-          </div>
-
-          <div>
-            <span class="ingredients__tag">330ML METALLIC SERIES</span>
-            <h3 class="ingredients__heading" id="ingredients-heading">SUNBURST</h3>
-            <p class="ingredients__pairing" id="ingredients-pairing">Orange &amp; Tangerine</p>
-            <p class="ingredients__copy" id="ingredients-copy"></p>
-            <ul class="ingredients__notes" id="ingredients-notes"></ul>
-          </div>
+    <section id="pop" class="right" data-s="4">
+      <div class="col">
+        <h2>Crack it open.</h2>
+        <p class="lead">Lift the tab and let the fizz out.</p>
+        <div class="btns">
+          <button type="button" class="btn fill" id="popbtn">Pop the can</button>
         </div>
       </div>
     </section>
 
-    <!-- 07 — The Collection -->
-    <section class="collection" id="collection" aria-labelledby="collection-heading">
-      <div class="container">
-        <div class="collection__header">
-          <div class="eyebrow">
-            <span class="eyebrow__dot" aria-hidden="true"></span>
-            <span>05 / THE COLLECTION</span>
-          </div>
-          <h2 class="section-title" id="collection-heading">FIND YOUR FREQUENCY.</h2>
-          <p class="section-subtitle">
-            All four ZEST expressions in brushed metallic silver. Built as one unified product family.
-          </p>
-        </div>
-
-        <div class="collection__stage" data-three-view="collection">
-          <div class="collection__floor fallback-svg" aria-hidden="true"></div>
-        </div>
-        <div class="collection__lineup" id="collection-lineup"></div>
-
-        <div class="collection__cta">
-          <a href="#flavours" class="btn btn--lime">EXPLORE THE COLLECTION</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 08 — Closing CTA -->
-    <section class="closing" id="closing" aria-labelledby="closing-heading">
-      <div class="container">
-        <h2 class="closing__wordmark" id="closing-heading">ZEST</h2>
-        <p class="closing__statement">
-          A different kind of energy. POP. FIZZ. FEEL ALIVE.
-        </p>
-        <a href="#hero" class="btn btn--midnight">BACK TO TOP</a>
-      </div>
+    <section id="lineup" data-s="5">
+      <h2>Find your frequency.</h2>
+      <div id="names"></div>
     </section>
   </main>
 
-  <!-- 08b — Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a href="#hero" class="brand-mark" aria-label="ZEST Home">
-        <span>ZEST</span>
-        <span class="brand-mark__dot" aria-hidden="true"></span>
-      </a>
-
-      <ul class="footer-links" aria-label="Footer navigation">
-        <li><a href="#statement">THE DRINK</a></li>
-        <li><a href="#flavours">FLAVOURS</a></li>
-        <li><a href="#the-fizz">OUR WORLD</a></li>
-        <li><a href="#collection">COLLECTION</a></li>
-      </ul>
-
-      <ul class="footer-links" aria-label="Social placeholders">
-        <li><a href="#closing">INSTAGRAM</a></li>
-        <li><a href="#closing">TIKTOK</a></li>
-        <li><a href="#closing">YOUTUBE</a></li>
-      </ul>
-
-      <div class="footer-note">
-        <span>ZEST — SPARKLING DRINKS · Fictional portfolio concept</span>
-        <span>Phase 1 Visual Prototype (3D Future Fizz)</span>
-      </div>
-    </div>
+  <footer>
+    <div>ZEST</div>
+    <p>Pop. Fizz. Feel alive.</p>
+    <a class="btn" href="#top">Back to top</a>
   </footer>
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./node_modules/three/build/three.module.js",
-        "three/addons/": "./node_modules/three/examples/jsm/",
-        "gsap": "./node_modules/gsap/index.js",
-        "gsap/ScrollTrigger": "./node_modules/gsap/ScrollTrigger.js",
-        "lenis": "./node_modules/lenis/dist/lenis.mjs"
-      }
-    }
-  </script>
-  <script src="scripts/cans.js"></script>
+  <p id="err" hidden>The 3D scene could not load. Check your connection and that WebGL is turned on.</p>
+
   <script type="module" src="scripts/main.js"></script>
 </body>
 </html>

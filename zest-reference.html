@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZEST scroll film prototype</title>
+<meta name="claude:search" content="A scroll-driven 3D landing page prototype for ZEST, a sparkling drink can. One can travels through the page, changes flavour, gets a cold close-up, pops open and joins a four-can line-up. Dark studio look with lime accents.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#11131f;--paper:#f6f3ee;--lime:#b9f36c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.brand,.btn,nav a{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700}
+h1{font-size:clamp(56px,9vw,156px);line-height:.92;letter-spacing:-.045em;text-transform:uppercase}
+h2{font-size:clamp(40px,5.6vw,92px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+#bg,#ghost,#gl{position:fixed;inset:0}
+#bg{z-index:0;background:var(--ink)}
+#glow{position:absolute;inset:0;background:radial-gradient(55% 65% at 68% 48%,rgba(255,122,50,.2),transparent 70%)}
+#ghost{z-index:0;display:flex;align-items:center;justify-content:center;font:700 27vw/1 'Space Grotesk',sans-serif;letter-spacing:-.05em;white-space:nowrap;color:rgba(255,255,255,.05);pointer-events:none}
+#gl{z-index:1;width:100%;height:100%;pointer-events:none}
+header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;color:#fff;transition:color .3s}header.dark{color:var(--ink)}
+.brand{font-size:28px;letter-spacing:-.04em;color:inherit;text-decoration:none}
+nav{display:flex;gap:34px}nav a{color:inherit;text-decoration:none;font-size:14px}
+@media(max-width:700px){nav{gap:16px}.brand{font-size:22px}}
+main{position:relative;z-index:2}
+section{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:100px 9vw}
+.col{max-width:min(46vw,660px)}
+.right{justify-content:flex-end}
+p.lead{margin-top:26px;max-width:44ch;opacity:.76;font-size:clamp(16px,1.35vw,21px)}
+.btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;border-radius:99px;padding:18px 32px;font-size:14px;text-decoration:none;text-transform:uppercase;border:1px solid rgba(255,255,255,.2);color:inherit;background:none;cursor:pointer}
+.btn.fill{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+@media(max-width:800px){section{align-items:flex-end;padding:90px 6vw 36px}.col{max-width:100%;text-shadow:0 2px 18px rgba(0,0,0,.45)}}
+</style>
+<div id="bg"><div id="glow"></div></div>
+<div id="ghost" aria-hidden="true">ZEST</div>
+<canvas id="gl" aria-label="3D ZEST can that moves as you scroll"></canvas>
+<header><a class="brand" href="#top">ZEST</a><nav><a href="#drink">The drink</a><a href="#flavours">Flavours</a><a href="#lineup">Line-up</a></nav></header>
+<main>
+<section id="top" data-s="0"><div class="col">
+<h1>Feel the<br><span style="color:var(--lime)">fizz.</span></h1>
+<p class="lead">A new wave of sparkling refreshment. Brushed metallic aluminium, vivid abstract flavour art and high-energy effervescence.</p>
+<div class="btns"><a class="btn fill" href="#flavours">Explore the flavours</a><a class="btn" href="#pop">Open a can</a></div>
+</div></section>
+
+<style>
+#drink{color:var(--ink);justify-content:flex-end}
+#drink q{display:block;margin-top:34px;font:italic clamp(28px,2.8vw,46px)/1.15 'Instrument Serif',serif}
+@media(max-width:800px){#drink .col{text-shadow:0 0 14px #f6f3ee}}
+</style>
+<section id="drink" data-s="1"><div class="col">
+<h2>Not just another sparkling drink.</h2>
+<p class="lead">Four bold flavours, one unmistakable fizz. Satin aluminium, sculptural liquid shapes and crisp carbonation.</p>
+<q>A different kind of energy: brighter, sharper, alive.</q>
+</div></section>
+
+<style>
+#flavours{height:420vh;display:block;padding:0}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:space-between;padding:90px 7vw;gap:20px}
+.pin h2{font-size:clamp(38px,5vw,84px)}
+.fl-left{max-width:28vw}
+.fl-right{max-width:24vw;text-align:right}
+.fl-right p{font-size:19px}
+#tabs{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-top:30px}
+#tabs button{font:700 14px 'Space Grotesk',sans-serif;color:#fff;background:none;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:11px 20px;cursor:pointer}
+#tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
+@media(max-width:800px){.pin{flex-direction:column;justify-content:space-between;padding:80px 6vw 24px}.fl-left,.fl-right{max-width:100%;text-align:center}.fl-right p{display:none}#tabs{flex-direction:row;flex-wrap:wrap;justify-content:center}}
+</style>
+<section id="flavours" data-s="2"><div class="pin">
+<div class="fl-left" aria-live="polite"><h2 id="fname">Sunburst</h2><p class="lead" id="fmix">Orange and tangerine</p></div>
+<div class="fl-right"><p id="fdesc">Flowing solar ribbons, luminous citrus and warm kinetic energy.</p><div id="tabs"></div></div>
+</div></section>
+
+<section id="cold" data-s="3"><div class="col">
+<h2>Cold enough to sweat.</h2>
+<p class="lead">330ml of slim aluminium that chills fast and stays crisp to the last sip.</p>
+</div></section>
+
+<section id="pop" class="right" data-s="4"><div class="col">
+<h2>Crack it open.</h2>
+<p class="lead">Lift the tab and let the fizz out.</p>
+<div class="btns"><button class="btn fill" id="popbtn">Pop the can</button></div>
+</div></section>
+
+<style>
+#lineup{flex-direction:column;justify-content:space-between;text-align:center;padding:100px 4vw 40px}
+#names{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:none;gap:8px}
+#names b{display:block;font:700 clamp(12px,1.5vw,22px) 'Space Grotesk',sans-serif;text-transform:uppercase}
+#names span{font-size:clamp(11px,1vw,15px);opacity:.65;display:block}
+footer{position:relative;background:var(--lime);color:var(--ink);text-align:center;padding:90px 6vw}
+footer div{font:700 clamp(90px,22vw,340px)/.9 'Space Grotesk',sans-serif;letter-spacing:-.06em}
+footer .btn{margin-top:30px;background:var(--ink);color:var(--paper)}
+#err{position:fixed;z-index:6;left:16px;bottom:16px;background:#fff;color:#000;padding:12px 16px;border-radius:8px}
+</style>
+<section id="lineup" data-s="5"><h2>Find your frequency.</h2><div id="names"></div></section>
+</main>
+<footer style="z-index:3"><div>ZEST</div><p>Pop. Fizz. Feel alive.</p><a class="btn" href="#top">Back to top</a></footer>
+<p id="err" hidden>The 3D scene could not load. Check your connection and that WebGL is turned on.</p>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+const F=[
+ {n:'Sunburst',m:'Orange and tangerine',d:'Flowing solar ribbons, luminous citrus and warm kinetic energy.',c:'#ff7433',deep:'#7a2a0c',text:'#ff8a50'},
+ {n:'Berry Blast',m:'Raspberry and lime',d:'Voltage pink cut through with a sharp lime snap.',c:'#f2458b',deep:'#6b0f38',text:'#ff5c9d'},
+ {n:'Citrus Kick',m:'Lemon and lime',d:'Acid yellow twists and razor-sharp freshness.',c:'#e8f23c',deep:'#4c5207',text:'#e8f54a'},
+ {n:'Berry Pop',m:'Blueberry and grape',d:'Deep ultraviolet ribbons and cool studio reflections.',c:'#7c5cff',deep:'#1f1460',text:'#9a82ff'}];
+const $=s=>document.querySelector(s);
+F.forEach((f,i)=>{
+ const b=document.createElement('button');b.textContent=f.n;b.onclick=()=>{const s=$('#flavours');scrollTo(0,s.offsetTop+(s.offsetHeight-innerHeight)*(i+.5)/4)};$('#tabs').append(b);
+ $('#names').insertAdjacentHTML('beforeend',`<div><b style="color:${f.text}">${f.n}</b><span>${f.m}</span></div>`);
+});
+let shown=-1;
+function setText(i){if(i===shown)return;shown=i;$('#fname').textContent=F[i].n;$('#fmix').textContent=F[i].m;$('#fdesc').textContent=F[i].d;
+ [...$('#tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+setText(0);
+
+(async()=>{
+let THREE,renderer;
+try{THREE=await import('three');renderer=new THREE.WebGLRenderer({canvas:$('#gl'),alpha:true,antialias:true})}catch(e){$('#err').hidden=false;return}
+await Promise.race([document.fonts.load('700 100px "Space Grotesk"'),new Promise(r=>setTimeout(r,1500))]);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,80);cam.position.z=12;
+
+/* studio softboxes baked into an environment map: this is what makes metal read as metal */
+const studio=new THREE.Scene();studio.background=new THREE.Color('#15171f');
+function box(x,y,z,w,h,col,k){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(col).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);studio.add(m)}
+box(-6,1,3,1.6,12,'#ffffff',5);box(6,0,1,1,12,'#dfffc0',4);box(2,2,7,.5,9,'#ffffff',2.5);box(0,8,0,9,9,'#ffffff',2);box(-4,0,-6,2,10,'#ff9a60',2.5);box(0,-7,2,12,3,'#8890b0',.8);
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(studio,.02).texture;
+const key=new THREE.DirectionalLight('#ffffff',1.2);key.position.set(-4,5,6);scene.add(key);
+const rim=new THREE.DirectionalLight('#ff7433',3);rim.position.set(5,1,-4);scene.add(rim);
+
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+/* full-wrap label: big vertical wordmark so the brand reads at any size; repeated twice round the can */
+function label(f){return canvasTex(2048,1400,(g,w,h)=>{
+ g.fillStyle='#d8d9dc';g.fillRect(0,0,w,h);
+ const gr=g.createLinearGradient(0,h*.25,0,h);gr.addColorStop(0,f.c+'00');gr.addColorStop(.55,f.c);gr.addColorStop(1,f.deep);g.fillStyle=gr;g.fillRect(0,0,w,h);
+ for(let i=0;i<900;i++){g.fillStyle=`rgba(255,255,255,${Math.random()*.07})`;g.fillRect(Math.random()*w,0,1+Math.random()*2,h)}
+ for(let k=0;k<2;k++){const o=k*w/2;
+  g.lineCap='round';
+  for(let r=0;r<3;r++){g.strokeStyle=r===1?'#ffffffcc':f.deep+'99';g.lineWidth=60-r*18;g.beginPath();g.moveTo(o,h*(.72+r*.07));g.bezierCurveTo(o+260,h*(.5+r*.1),o+640,h*(1-r*.03),o+1024,h*(.72+r*.07));g.stroke()}
+  g.save();g.translate(o+400,h*.47);g.rotate(-Math.PI/2);g.fillStyle='#11131f';g.textAlign='center';g.textBaseline='middle';g.font='700 420px "Space Grotesk",sans-serif';g.fillText('ZEST',0,0);g.restore();
+  g.save();g.translate(o+720,h*.47);g.rotate(-Math.PI/2);g.fillStyle='#11131f';g.textAlign='center';g.font='700 88px "Space Grotesk",sans-serif';g.fillText(f.n.toUpperCase(),0,0);g.font='500 46px "Space Grotesk",sans-serif';g.fillText(f.m+'  |  330 ml',0,70);g.restore();
+ }
+})}
+const labels=F.map(label);
+const V=(x,y)=>new THREE.Vector2(x,y);
+const alu=new THREE.MeshStandardMaterial({color:'#dfe2e6',metalness:1,roughness:.22});
+const lathe=(pts,mat)=>new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>V(...p)),96),mat);
+const dropGeo=new THREE.SphereGeometry(1,10,8);
+const dropMat=new THREE.MeshPhysicalMaterial({color:'#fff',metalness:0,roughness:.02,transparent:true,opacity:.3,envMapIntensity:3,depthWrite:false});
+
+function makeCan(i){
+ const g=new THREE.Group();
+ const skin=new THREE.MeshPhysicalMaterial({map:labels[i],metalness:.6,roughness:.34,clearcoat:1,clearcoatRoughness:.12});
+ const body=lathe([[.98,-1.82],[1,-1.7],[1,1.62],[.98,1.74]],skin),ps=body.geometry.attributes.position,uv=body.geometry.attributes.uv;
+ for(let n=0;n<uv.count;n++)uv.setY(n,(ps.getY(n)+1.82)/3.56); // map the label by height, not by profile point
+ body.rotation.y=-1.45;g.add(body);
+ g.add(lathe([[0,-1.9],[.55,-1.93],[.72,-2.04],[.8,-2.04],[.98,-1.82]],alu));
+ g.add(lathe([[.98,1.74],[.83,2],[.83,2.07],[.8,2.09],[.77,2.05],[.75,1.97],[.6,1.95],[0,1.96]],alu));
+ const hole=new THREE.Mesh(new THREE.CircleGeometry(.22,32),new THREE.MeshBasicMaterial({color:'#07080c'}));hole.rotation.x=-Math.PI/2;hole.position.set(0,1.965,.36);hole.scale.set(1,.75,1);hole.visible=false;g.add(hole);
+ const tab=new THREE.Group();tab.position.set(0,1.99,.08);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.19,.045,10,40),alu);ring.rotation.x=Math.PI/2;ring.position.z=-.2;ring.scale.set(1,1.25,1);tab.add(ring);
+ const nose=new THREE.Mesh(new THREE.BoxGeometry(.2,.05,.3),alu);nose.position.z=.08;tab.add(nose);g.add(tab);
+ const drops=new THREE.InstancedMesh(dropGeo,dropMat,420),o=new THREE.Object3D();
+ for(let n=0;n<420;n++){const a=Math.random()*Math.PI*2,y=Math.random()*3.3-1.7,s=.004+Math.pow(Math.random(),5)*.034;
+  o.position.set(Math.sin(a)*1.003,y,Math.cos(a)*1.003);o.rotation.set(0,a,0);o.scale.set(s,s*(1.1+Math.random()*.6),s*.5);o.updateMatrix();drops.setMatrixAt(n,o.matrix)}
+ g.add(drops);
+ g.userData={skin,tab,hole};scene.add(g);return g;
+}
+const can=makeCan(0),others=[1,2,3].map(makeCan);
+let current=0;
+function flavour(i){if(i===current)return;current=i;can.userData.skin.map=labels[i];rim.color.set(F[i].c)}
+
+/* flavour ingredients */
+function slice(rind,flesh){const t=canvasTex(256,256,g=>{g.translate(128,128);const dot=(r,c)=>{g.fillStyle=c;g.beginPath();g.arc(0,0,r,0,7);g.fill()};dot(127,rind);dot(114,'#fff6d8');for(let i=0;i<10;i++){g.fillStyle=flesh;g.beginPath();g.moveTo(0,0);g.arc(0,0,102,i*.628+.04,(i+1)*.628-.04);g.fill()}dot(9,'#fff6d8')});
+ const face=new THREE.MeshStandardMaterial({map:t,roughness:.35}),side=new THREE.MeshStandardMaterial({color:rind,roughness:.5});
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.12,48),[side,face,face]);m.rotation.x=1.3;const w=new THREE.Group();w.add(m);return w}
+function berry(col){const g=new THREE.Group(),mat=new THREE.MeshPhysicalMaterial({color:col,roughness:.28,clearcoat:1}),s=new THREE.SphereGeometry(.13,16,12);
+ for(let i=0;i<34;i++){const y=1-i/33*2,r=Math.sqrt(1-y*y),a=i*2.4,m=new THREE.Mesh(s,mat);m.position.set(Math.cos(a)*r*.27,y*.33,Math.sin(a)*r*.27);g.add(m)}return g}
+function orb(col){return new THREE.Mesh(new THREE.SphereGeometry(.34,32,24),new THREE.MeshPhysicalMaterial({color:col,roughness:.45,clearcoat:.6}))}
+const makers=[i=>slice('#ff7a1a','#ffa02e'),i=>i%3?berry('#c8124f'):slice('#5fa81e','#c4e85a'),i=>i%2?slice('#f4d21f','#ffe85c'):slice('#5fa81e','#c4e85a'),i=>orb(i%2?'#31409c':'#6a2a9e')];
+const spots=[[-2.3,1.5,.5],[2.2,1.9,-1],[-1.9,-1.3,1.5],[2.5,-.7,.8],[-3.1,.1,-2],[3.3,.6,-2.5],[1.6,-2,-.5],[-1.2,2.4,-1.5]];
+const fruit=makers.map(mk=>spots.map((p,i)=>{const o=mk(i);o.position.set(...p);o.userData={p,ph:i*1.7};o.visible=false;scene.add(o);return o}));
+
+/* bubbles and pop burst */
+const bubMat=new THREE.MeshPhysicalMaterial({color:'#cfe8ff',roughness:0,transparent:true,opacity:.16,envMapIntensity:3,depthWrite:false});
+function swarm(n){const m=new THREE.InstancedMesh(dropGeo,bubMat,n);m.frustumCulled=false;scene.add(m);return[m,Array.from({length:n},()=>({x:Math.random()*2-1,y:Math.random(),z:Math.random()*2-1,s:.01+Math.pow(Math.random(),3)*.08,v:.4+Math.random()}))]}
+const [amb,ambD]=swarm(160),[jet,jetD]=swarm(500),o=new THREE.Object3D();
+
+let W,H,hw,hh,mob;
+function size(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();hh=Math.tan(Math.PI/12)*12;hw=hh*cam.aspect;mob=W<=800}
+size();addEventListener('resize',size);
+
+/* one keyframe per section: x as share of half-width, y, scale, tilt x, turn, roll, background */
+const K=[
+ {x:.45,y:0,s:1,rx:0,ry:-.12,rz:-.07,bg:'#11131f'},
+ {x:-.48,y:0,s:1.12,rx:.05,ry:6.55,rz:.14,bg:'#f6f3ee'},
+ {x:0,y:-.1,s:1,rx:0,ry:6.283,rz:0,bg:'#7a2a0c'},
+ {x:.45,y:-1,s:2.05,rx:.06,ry:12.3,rz:-.24,bg:'#0a1626'},
+ {x:-.45,y:-.9,s:1.4,rx:.62,ry:12.566,rz:.08,bg:'#171a2b'},
+ {x:-.75,y:-.35,s:.74,rx:.03,ry:18.85,rz:0,bg:'#11131f'}];
+const M=[[0,1.3,.52],[0,1.35,.5],[0,.1,.64],[0,.4,1.2],[0,.5,.85],[0,0,.36]];
+const secs=[...document.querySelectorAll('section')];
+const ease=t=>t*t*(3-2*t),clamp=t=>Math.max(0,Math.min(1,t)),mix=(a,b,t)=>a+(b-a)*t;
+function progress(){const y=scrollY;for(let i=0;i<secs.length-1;i++){const s=secs[i],start=s.offsetTop+s.offsetHeight-H,next=secs[i+1].offsetTop;
+  if(y<next)return i+ease(clamp((y-start)/Math.max(1,next-start)))}return secs.length-1}
+const stage=['#bg','#ghost','#gl'].map($),dock=()=>{const d=Math.max(0,scrollY-secs[5].offsetTop);stage.forEach(el=>el.style.transform=`translateY(${-d}px)`)};
+addEventListener('scroll',dock,{passive:true});addEventListener('resize',dock);dock();
+let p=progress(),popT=0,popped=false,px=0,py=0,last=performance.now(),spin=0;
+$('#popbtn').onclick=()=>{popped=!popped;$('#popbtn').textContent=popped?'Close the can':'Pop the can'};
+addEventListener('pointermove',e=>{px=e.clientX/W-.5;py=e.clientY/H-.5});
+const bgc=new THREE.Color(),bgb=new THREE.Color(),deep=F.map(f=>f.deep);
+function tick(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;const t=calm?0:now/1000;
+ p+=(progress()-p)*(calm?1:1-Math.exp(-dt*5));
+ const i=Math.min(4,Math.floor(p)),f=p-i,a=K[i],b=K[i+1];
+ const fs=secs[2],fp=clamp((scrollY-fs.offsetTop)/(fs.offsetHeight-H))*4,fi=Math.min(3,Math.floor(fp));
+ /* a full turn hides each label swap */
+ const turn=fi+(fi<3?ease(clamp((fp-fi-.7)/.3)):0),near=Math.round(turn);
+ spin+=(turn*Math.PI*2-spin)*(1-Math.exp(-dt*8));
+ const fl=p<1.5?0:p>4.5?0:near;
+ flavour(fl);setText(near);
+ const val=(k)=>mix(a[k],b[k],f);
+ let x=val('x')*hw,y=val('y'),s=val('s');
+ if(mob){x=mix(M[i][0],M[i+1][0],f);y=mix(M[i][1],M[i+1][1],f);s=mix(M[i][2],M[i+1][2],f)}
+ const line=clamp(p-4),gap=Math.min(2.5,hw*.46);
+ if(line>0){const tx=-1.5*gap,sm=mob?hw*.19:Math.min(.74,hw*.17);x=mix(x,tx,line);s=mix(s,sm,line);if(mob)y=mix(y,0,line)}
+ const wobble=Math.sin(t*1.1)*.06*(1-line);
+ can.position.set(x,y+wobble,0);can.scale.setScalar(s);
+ can.rotation.set(val('rx')+py*.1*(1-line),val('ry')+spin*(1-line)+(px*.5+Math.sin(t*.6)*.12)*(1-line),val('rz'));
+ others.forEach((c,j)=>{const e=ease(clamp(line*1.6-j*.2-.2));c.visible=e>0;c.position.set((j-.5)*gap,mix(-9,mob?0:K[5].y,e),0);c.scale.setScalar(s);c.rotation.set(.03,(1-e)*5,0)});
+
+ const inF=clamp(1-Math.abs(p-2)*1.8);
+ fruit.forEach((set,k)=>set.forEach(m=>{const u=m.userData,v=k===fl?inF:0;m.visible=v>.01;if(!m.visible)return;const spread=mob?.45:1,out=1+(1-v)*1.6;
+  m.position.set(u.p[0]*spread*out+px*u.p[2]*.3,u.p[1]*out+Math.sin(t*.7+u.ph)*.18,u.p[2]);m.rotation.set(t*.2+u.ph,t*.3+u.ph*2,u.ph);m.scale.setScalar(v*(mob?.6:1))}));
+
+ ambD.forEach((d,n)=>{const yy=((d.y+t*d.v*.05)%1)*2-1;o.position.set(d.x*hw,yy*hh*1.2,d.z*3-1);o.scale.setScalar(d.s*.7);o.updateMatrix();amb.setMatrixAt(n,o.matrix)});amb.instanceMatrix.needsUpdate=true;amb.visible=line<.9;
+ const atPop=clamp(1-Math.abs(p-4)*2.5);
+ popT+=((popped&&atPop>.5?1:0)-popT)*(1-Math.exp(-dt*7));
+ can.userData.tab.rotation.x=-popT*.75;can.userData.hole.visible=popT>.3;
+ jet.visible=popT>.05;
+ if(jet.visible){can.updateMatrixWorld();const mouth=can.localToWorld(new THREE.Vector3(0,2,.38));
+  jetD.forEach((d,n)=>{const l=(now/1000*d.v*.9+d.y)%1;o.position.set(mouth.x+d.x*l*1.6,mouth.y+l*4*d.v*popT-l*l*2.4,mouth.z+d.z*l*1.2);o.scale.setScalar(d.s*popT*(1-l*.6));o.updateMatrix();jet.setMatrixAt(n,o.matrix)});jet.instanceMatrix.needsUpdate=true}
+
+ bgc.set(i===2?deep[fl]:a.bg);bgb.set(i+1===2?deep[fl]:b.bg);$('#bg').style.backgroundColor='#'+bgc.lerp(bgb,f).getHexString();
+ $('#glow').style.opacity=p<.6?1:inF;
+ const g=$('#ghost'),n=Math.round(p),word=['ZEST','',F[fl].n.split(' ')[0].toUpperCase(),'COLD','POP',''][n];
+ if(g.textContent!==word)g.textContent=word;g.style.opacity=clamp(1-Math.abs(p-n)*3);
+ $('header').classList.toggle('dark',p>.6&&p<1.45);
+ renderer.render(scene,cam);requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
