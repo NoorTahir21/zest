@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<rect width="1200" height="760" fill="#F7F4EF"/>
+<text x="60" y="82" font-family="Arial" font-size="42" font-weight="700" fill="#10131F">ZEST / COLOUR SYSTEM</text>
+<text x="60" y="140" font-family="Arial" font-size="22" fill="#10131F">CORE BRAND COLOURS</text>
+<g font-family="Arial" font-size="20" fill="#10131F">
+<rect x="60" y="170" width="330" height="180" rx="18" fill="#10131F"/><text x="80" y="385">MIDNIGHT · #10131F</text>
+<rect x="435" y="170" width="330" height="180" rx="18" fill="#B9F36B"/><text x="455" y="385">ELECTRIC LIME · #B9F36B</text>
+<rect x="810" y="170" width="330" height="180" rx="18" fill="#FFFFFF" stroke="#D5D0C8"/><text x="830" y="385">CLOUD · #F7F4EF</text>
+<text x="60" y="470" font-size="22">FLAVOUR ACCENTS</text>
+<rect x="60" y="500" width="240" height="120" rx="14" fill="#FF7438"/><text x="60" y="660">SOLAR ORANGE</text>
+<rect x="340" y="500" width="240" height="120" rx="14" fill="#F34F91"/><text x="340" y="660">VOLTAGE PINK</text>
+<rect x="620" y="500" width="240" height="120" rx="14" fill="#E8F34A"/><text x="620" y="660">ACID YELLOW</text>
+<rect x="900" y="500" width="240" height="120" rx="14" fill="#8066F5"/><text x="900" y="660">ULTRAVIOLET</text>
+</g></svg>
